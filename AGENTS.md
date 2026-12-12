@@ -28,3 +28,14 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- The UI reaches the backend only through the `TunnelService` interface in `src/services/types.ts`; screens never import the mock directly. Why: the mock is to be swapped for a Windows named-pipe client without touching screens.
+- The service implementation is created in one place, `AppStoreProvider` in `src/state/app-store.tsx`, which also holds all shared state (connection, profiles, settings, logs, window). Why: a single swap point and one source of truth.
+- UUIDs, REALITY keys and full vless:// links are never rendered or logged unmasked; use `maskSecret` / `redactSensitive` from `src/services/vless.ts`. Why: product requirement.
+- No remote calls, accounts, cloud sync or analytics; state is in memory only. Why: prototype scope and privacy stance set by the owner.
+- Theme is dark only, defined entirely by tokens in `src/styles.css` (`:root`); components use tokens, never literal colors. Why: the owner plans to replace the theme.
+- Seed data uses the fixed `SEED_NOW` and UTC formatting; clock-relative text renders after mount. Why: avoids SSR hydration mismatches.
+- The window backdrop (owner's video + poster, CDN assets in `src/assets`) is rendered only by `Backdrop` in `src/components/app/app-shell.tsx`, under a `bg-background` scrim; surfaces above it use the glass utilities. Why: one place to swap or remove the background, and text stays readable.
+- Liquid glass is defined once in `src/styles.css`: `--glass-*` tokens plus the `glass` (panels), `glass-overlay` (menus, dialogs, tooltips), `glass-control` (buttons, fields) and `glass-shine` (coloured buttons) utilities; components apply those, never their own blur or highlight values. Why: the look can be retuned or removed from one file.
