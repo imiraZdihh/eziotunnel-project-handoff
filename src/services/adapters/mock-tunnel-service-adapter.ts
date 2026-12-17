@@ -325,6 +325,7 @@ export function createMockTunnelServiceAdapter(options: { stepMs?: number } = {}
       settings = { ...next, customRoutingRules: [...next.customRoutingRules] };
       // Auto-connect only works when the app starts with Windows.
       if (!settings.startWithWindows) settings.autoConnect = false;
+      settings.anonymousDiagnostics = false;
       return { ...settings };
     },
 

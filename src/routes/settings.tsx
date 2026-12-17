@@ -388,7 +388,7 @@ function SettingsPage() {
             <Toggle label="Block LAN traffic while connected" description="Stop other devices on your network from reaching this PC." checked={settings.blockLanWhileConnected} onChange={(v) => save({ blockLanWhileConnected: v })} />
             <Toggle label="Clear clipboard after import" description="Remove the VLESS link from the clipboard once a profile is imported." checked={settings.clearClipboardAfterImport} onChange={(v) => save({ clearClipboardAfterImport: v })} />
             <Toggle label="Store profiles locally only" description="Profiles never leave this device. There are no accounts and no cloud sync." checked={settings.storeProfilesLocallyOnly} disabled onChange={() => undefined} />
-            <Toggle label="Anonymous diagnostics" description="Off by default. EzioTunnel sends no analytics or telemetry unless you turn this on." checked={settings.anonymousDiagnostics} onChange={(v) => save({ anonymousDiagnostics: v })} />
+            <Toggle label="Anonymous diagnostics" description="Unavailable in this prototype. No analytics or telemetry is sent." checked={false} disabled onChange={() => undefined} />
           </Group>
         </TabsContent>
 

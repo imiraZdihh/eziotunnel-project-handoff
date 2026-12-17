@@ -2,7 +2,8 @@ import { describe, expect, it } from "vitest";
 
 import { createMockTunnelServiceAdapter } from "@/services/adapters/mock-tunnel-service-adapter";
 import { DEFAULT_SETTINGS } from "@/services/mock-data";
-import type { ConnectionStatus } from "@/services/types";
+import { TUNNEL_ERRORS } from "@/services/tunnel-state";
+import type { TunnelErrorCode, ConnectionStatus } from "@/services/types";
 
 const collect = (service: ReturnType<typeof createMockTunnelServiceAdapter>) => {
   const seen: ConnectionStatus[] = [];
@@ -13,6 +14,27 @@ const collect = (service: ReturnType<typeof createMockTunnelServiceAdapter>) => 
 };
 
 describe("tunnel lifecycle (mock adapter)", () => {
+  it.each(Object.keys(TUNNEL_ERRORS) as TunnelErrorCode[])("reports and cleans up %s", async (code) => {
+    const service = createMockTunnelServiceAdapter({ stepMs: 1 });
+    await service.saveSettings({ ...DEFAULT_SETTINGS, simulatedFailure: code });
+    const result = await service.connect("p-de-fra-01");
+    expect(result.status).toBe("error");
+    expect(result.error?.code).toBe(code);
+    await service.disconnect();
+    expect((await service.getStatus()).status).toBe("disconnected");
+    expect((await service.getAdapterStatus()).adapterState).toBe("inactive");
+    expect((await service.getStats()).bytesDown).toBe(0);
+  });
+
+  it("reconnects through the same lifecycle", async () => {
+    const service = createMockTunnelServiceAdapter({ stepMs: 1 });
+    await service.connect("p-de-fra-01");
+    const seen = collect(service);
+    await service.reconnect();
+    expect(seen).toEqual(["reconnecting", "preparing_adapter", "starting_core", "configuring_routes", "testing_connection", "connected"]);
+    await service.disconnect();
+  });
+
   it("connects through adapter, core, routes and test steps in order", async () => {
     const service = createMockTunnelServiceAdapter({ stepMs: 1 });
     const seen = collect(service);

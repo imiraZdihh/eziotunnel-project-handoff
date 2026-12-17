@@ -1,0 +1,11 @@
+{
+  "source": "https://github.com/imiraZdihh/Eziotunnel-V3.git",
+  "capabilities": [
+    {"capability":"code and routes","source":"TanStack Start EzioTunnel prototype","outcome":"preserved six screens and UI","status":"verified","next_action":null},
+    {"capability":"media","source":"existing CDN asset pointers","outcome":"preserved background video and poster","status":"preserved","next_action":null},
+    {"capability":"data, auth, providers and public endpoints","source":"in-memory mock service; no production providers detected in application code","outcome":"remain mock-only as explicitly requested","status":"not_applicable","next_action":null},
+    {"capability":"tunnel behavior","source":"mock service","outcome":"replaceable adapter with lifecycle, errors and startup preview","status":"verified","next_action":null},
+    {"capability":"Windows integration","source":"requested future native architecture","outcome":"documented nonfunctional placeholder","status":"deferred_by_scope","next_action":"Implement local authenticated named-pipe transport in a native Windows app."},
+    {"capability":"verification","source":"tests and browser","outcome":"automated tests and representative connection/startup checks","status":"verified","next_action":null}
+  ]
+}

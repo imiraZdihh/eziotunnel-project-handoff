@@ -96,6 +96,7 @@ function Dashboard() {
         <>
           <Panel className="flex flex-col items-center gap-4 px-6 py-8 text-center">
             <StatusLabel status={status} className="text-base" />
+            <p className="text-xs text-warning">Simulated prototype — this browser is not connected to a VPN.</p>
             <div>
               <p className="text-xl font-semibold tracking-tight">{HEADLINE[status]}</p>
               <p className="mt-1.5 text-sm text-muted-foreground">

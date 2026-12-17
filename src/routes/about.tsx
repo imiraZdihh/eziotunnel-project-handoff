@@ -30,7 +30,7 @@ const TRAY_MENU: Array<[string, string]> = [
 const ADAPTER = [
   "getStatus()", "connect(profileId)", "disconnect()", "reconnect()", "importProfile(vlessUrl)",
   "testConnection(profileId)", "getProfiles()", "saveProfile(profile)", "deleteProfile(profileId)",
-  "getSettings()", "saveSettings(settings)",
+  "getSettings()", "saveSettings(settings)", "getStats()", "getAdapterStatus()", "subscribeToEvents(callback)",
 ];
 
 function AboutPage() {
@@ -48,7 +48,7 @@ function AboutPage() {
       <Panel className="space-y-2 p-4 text-sm">
         <h2 className="font-medium">This is an interface prototype</h2>
         <p className="text-muted-foreground">
-          Nothing here opens a tunnel. Connection states, speeds and test results are simulated, and this browser is not connected to a VPN. The interface is ready for a native Windows service running Xray-core.
+          Nothing here opens a tunnel. Connection states, speeds and test results are simulated, and this browser is not connected to a VPN. The interface is ready for a native Windows named-pipe service controlling Wintun and sing-box or Xray-core.
         </p>
         <ul className="list-disc space-y-1 pl-5 text-muted-foreground">
           <li>No accounts, no cloud sync, no analytics or telemetry.</li>
