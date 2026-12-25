@@ -24,7 +24,36 @@ describe("VLESS import", () => {
       sni: "sni.example",
       fingerprint: "chrome",
       flow: "xtls-rprx-vision",
+      alpn: [],
+      headerType: "none",
+      allowInsecure: false,
     });
+  });
+
+  it("reads TLS TCP options, URL-encoded ALPN and the optional slash", () => {
+    const p = parseVlessUrl(
+      `vless://${UUID}@host.example:443/?encryption=none&security=tls&type=tcp&sni=sni.example&alpn=h2%2chttp%2f1.1&headerType=none&allowInsecure=1#TLS%20Server`,
+    );
+
+    expect(p).toMatchObject({
+      name: "TLS Server",
+      security: "tls",
+      sni: "sni.example",
+      transport: "tcp",
+      alpn: ["h2", "http/1.1"],
+      headerType: "none",
+      allowInsecure: true,
+    });
+  });
+
+  it.each([
+    ["1", true],
+    ["true", true],
+    ["0", false],
+    ["false", false],
+  ])("reads allowInsecure=%s as %s", (value, expected) => {
+    const p = parseVlessUrl(`vless://${UUID}@host.example:443?security=tls&allowInsecure=${value}`);
+    expect(p.allowInsecure).toBe(expected);
   });
 
   it("keeps unsupported parameters instead of dropping them", () => {

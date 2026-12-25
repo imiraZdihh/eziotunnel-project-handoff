@@ -33,6 +33,9 @@ const EMPTY: ProfileDraft = {
   publicKey: "",
   shortId: "",
   flow: "",
+  alpn: [],
+  headerType: "none",
+  allowInsecure: false,
   extraParams: {},
 };
 

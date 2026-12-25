@@ -51,6 +51,9 @@ export interface Profile {
   /** Sensitive (REALITY short id). */
   shortId: string;
   flow: string;
+  alpn: string[];
+  headerType: string;
+  allowInsecure: boolean;
   /** URL parameters the client does not understand yet, kept verbatim. */
   extraParams: Record<string, string>;
   lastLatencyMs: number | null;

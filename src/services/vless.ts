@@ -13,6 +13,9 @@ const KNOWN_PARAMS = [
   "pbk",
   "sid",
   "flow",
+  "alpn",
+  "headerType",
+  "allowInsecure",
 ] as const;
 
 const URL_PATTERN = /^vless:\/\/([^@/?#]+)@(\[[^\]]+\]|[^:/?#]+):(\d+)\/?(?:\?([^#]*))?(?:#(.*))?$/i;
@@ -57,6 +60,11 @@ export function parseVlessUrl(input: string): ProfileDraft {
 
   const address = rawAddress.replace(/^\[|\]$/g, "");
   const name = decode(rawName).trim() || `${address}:${port}`;
+  const alpn = (known["alpn"] ?? "")
+    .split(",")
+    .map((value) => value.trim())
+    .filter((value) => value.length > 0);
+  const allowInsecureValue = (known["allowInsecure"] ?? "").toLowerCase();
 
   return {
     name,
@@ -74,6 +82,9 @@ export function parseVlessUrl(input: string): ProfileDraft {
     publicKey: known["pbk"] ?? "",
     shortId: known["sid"] ?? "",
     flow: known["flow"] ?? "",
+    alpn,
+    headerType: known["headerType"] ?? "none",
+    allowInsecure: allowInsecureValue === "1" || allowInsecureValue === "true",
     extraParams,
   };
 }

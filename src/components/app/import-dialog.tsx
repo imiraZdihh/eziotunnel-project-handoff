@@ -108,6 +108,9 @@ export function ImportDialog({ open, onOpenChange }: { open: boolean; onOpenChan
               <Row label="TLS enabled" value={draft.security === "none" ? "No" : "Yes"} />
               <Row label="Server name" value={draft.sni || draft.host} mono />
               <Row label="Security mode" value={draft.security} mono />
+              <Row label="ALPN" value={draft.alpn.join(", ")} mono />
+              <Row label="Header type" value={draft.headerType} mono />
+              <Row label="Allow insecure TLS" value={draft.allowInsecure ? "Yes" : "No"} />
               <Row label="User ID" value={maskSecret(draft.uuid)} mono />
               {draft.flow ? <Row label="Flow" value={draft.flow} mono /> : null}
               {draft.publicKey ? <Row label="Public key" value={maskSecret(draft.publicKey)} mono /> : null}
@@ -117,6 +120,11 @@ export function ImportDialog({ open, onOpenChange }: { open: boolean; onOpenChan
               <p className="text-xs text-muted-foreground">
                 {extraKeys.length} unrecognised parameter{extraKeys.length === 1 ? "" : "s"} (
                 <span className="font-mono">{extraKeys.join(", ")}</span>) will be kept with the profile unchanged.
+              </p>
+            ) : null}
+            {draft.allowInsecure ? (
+              <p role="alert" className="rounded-md border border-warning/40 bg-warning/10 px-3 py-2 text-xs text-warning">
+                Certificate verification is disabled for this profile. The connection may be vulnerable to man-in-the-middle attacks.
               </p>
             ) : null}
             {draft.security === "none" ? (
